@@ -1,0 +1,510 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Algoritmos de Ordenação – Estrutura de Dados I</title>
+<style>
+:root{--bg:#f6f8fc;--fg:#18202f;--card:#fff;--mut:#5b667a;--line:#d9e0ec;--c1:#2563eb;--c2:#16a34a;--c3:#dc2626;--hl:#f59e0b;--ok:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1420;--fg:#e6ebf5;--card:#171f2f;--mut:#9aa6bd;--line:#2a3550;--c1:#60a5fa;--c2:#4ade80;--c3:#f87171;--hl:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1420;--fg:#e6ebf5;--card:#171f2f;--mut:#9aa6bd;--line:#2a3550;--c1:#60a5fa;--c2:#4ade80;--c3:#f87171;--hl:#fbbf24;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:relative;overflow:hidden;padding:56px 20px 40px;text-align:center;background:linear-gradient(135deg,#1d4ed8,#7c3aed 60%,#db2777);color:#fff}header>*{position:relative}.hb{position:absolute;inset:auto 0 0 0;height:75%;display:flex;align-items:flex-end;gap:4px;padding:0 8px;opacity:.18;pointer-events:none}.hb i{flex:1;background:#fff;border-radius:3px 3px 0 0;transform-origin:bottom;animation:bp 2.4s ease-in-out infinite alternate}@keyframes bp{to{transform:scaleY(.3)}}@media(prefers-reduced-motion:reduce){.hb i{animation:none}}.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;font-size:14px}
+header h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}header p{margin:0;opacity:.9}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;padding:6px 12px;border-radius:99px;color:var(--fg);text-decoration:none;font-size:14px}nav a:hover{background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:0 16px 60px}
+section{margin-top:44px}h2{margin:0 0 14px;font-size:26px;padding-left:12px;border-left:5px solid var(--c1)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}.card:hover{box-shadow:0 8px 24px rgba(15,23,42,.12)}.grid>.card:hover{transform:translateY(-3px)}.br{display:grid;grid-template-columns:80px 1fr 82px;gap:10px;align-items:center;margin:9px 0}.bt{height:16px;background:var(--bg);border-radius:99px;overflow:hidden}.bt i{display:block;height:100%;border-radius:99px;transition:width .5s}.br em{font-style:normal;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}.kp{text-align:center}.kp b{display:block;font-size:22px;margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+label{font-size:14px;color:var(--mut)}
+select,button,input[type=range]{font:inherit}
+select,button{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+button.p{background:var(--c1);color:#fff;border-color:var(--c1)}button:disabled{opacity:.5}
+canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-variant-numeric:tabular-nums}.stats b{font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:var(--bg);border:1px solid var(--line)}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:var(--bg)}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.tabs button.on{background:var(--fg);color:var(--bg)}
+pre{margin:0;padding:14px;border-radius:10px;background:#0f172a;color:#e2e8f0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:auto;max-height:520px}
+.s1{color:var(--c1)}.s2{color:var(--c2)}.s3{color:var(--c3)}
+small{color:var(--mut)}.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0}.bar{height:8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin-bottom:6px}.bar i{display:block;height:100%;width:0}
+</style>
+<header><div class="hb" id="hb"></div><h1>Algoritmos de Ordenação</h1><p>Selection Sort · Insertion Sort · Bubble Sort — visualização, testes e análise</p><div class="chips"><span>3 algoritmos</span><span>3 tipos de vetor</span><span>5 tamanhos, até 1.000.000</span><span>Cronômetro ao vivo em C</span></div><p style="margin-top:14px;font-size:14px">Estrutura de Dados I · Sistemas de Informação · Faculdade Multivix</p></header>
+<nav><a href="#visual">Visualizador</a><a href="#corrida">Corrida</a><a href="#bench">Demo ao vivo</a><a href="#dados">Resultados</a><a href="#complex">Complexidade</a><a href="#codigo">Código</a><a href="#conclusao">Conclusão</a></nav>
+<main>
+
+<section id="visual"><h2>1. Visualizador passo a passo</h2>
+<div class="card">
+<div class="row">
+<label>Algoritmo <select id="alg"><option value="selection">Selection sort</option><option value="insertion">Insertion sort</option><option value="bubble">Bubble sort</option></select></label>
+<label>Vetor <select id="tipo"><option value="aleatorio">Aleatório</option><option value="crescente">Crescente</option><option value="decrescente">Decrescente</option></select></label>
+<label>Tamanho <select id="tam"><option>10</option><option selected>30</option><option>60</option><option>100</option></select></label>
+<label>Velocidade <input type="range" id="vel" min="1" max="100" value="60"></label>
+</div>
+<div class="row"><button class="p" id="play">▶ Iniciar</button><button id="step">Passo</button><button id="reset">Novo vetor</button></div>
+<canvas id="cv" height="260"></canvas>
+<div class="stats"><span>Comparações: <b id="nc">0</b></span><span>Trocas/movimentos: <b id="ns">0</b></span><span id="msg" class="tag">pronto</span></div>
+<small>Animação ilustrativa do funcionamento (não mede tempo; os tempos oficiais são os do programa em C). Laranja = posições sendo comparadas · Vermelho = elemento sendo movido · Verde = parte já ordenada.</small>
+</div></section>
+
+<section id="corrida"><h2>1.1 Corrida dos três algoritmos</h2>
+<div class="card"><div class="row"><label>Vetor <select id="rtipo"><option value="aleatorio">Aleatório</option><option value="crescente">Crescente</option><option value="decrescente">Decrescente</option></select></label><label>Tamanho <select id="rtam"><option>20</option><option selected>40</option><option>80</option></select></label><button class="p" id="rgo">▶ Largar</button></div>
+<div class="grid"><div><b class="s1">Selection sort</b><canvas id="rc-selection" height="120"></canvas><small id="rn-selection"></small></div><div><b class="s2">Insertion sort</b><canvas id="rc-insertion" height="120"></canvas><small id="rn-insertion"></small></div><div><b class="s3">Bubble sort</b><canvas id="rc-bubble" height="120"></canvas><small id="rn-bubble"></small></div></div>
+<small>Os três ordenam o <b>mesmo vetor</b> ao mesmo tempo, com o mesmo número de passos por quadro. Veja quem termina primeiro em cada tipo de vetor.</small></div></section>
+<section id="bench"><h2>2. Demonstração em tempo real (programa em C)</h2>
+<div class="card">
+<p style="margin-top:0"><b>O site não executa código C no navegador.</b> O cronômetro em tempo real é exibido pelo programa compilado em C, executado no terminal; os gráficos e tabelas do site apresentam os resultados armazenados. A demonstração é o <b>próprio programa em C</b> (<code>main.c</code> + <code>sort.h</code>). No modo interativo ele mostra um <b>cronômetro ao vivo</b> no terminal: uma segunda thread atualiza o tempo decorrido a cada 100 ms, na mesma linha, enquanto cada algoritmo ordena. Ao terminar, a linha é trocada pelo tempo final. O tempo oficial é medido só na thread principal, da chamada da função de ordenação até o seu término.</p>
+<div class="grid">
+<div><b>1. Compilar</b><pre>gcc -O0 -o ordenacao main.c -pthread</pre><small>No Windows/Dev-C++ o <code>-pthread</code> não é necessário (use F11).</small></div>
+<div><b>2. Executar</b><pre>./ordenacao</pre><small>Escolha o tipo (1 aleatório, 2 crescente, 3 decrescente) e o tamanho, de 100 até 1000000.</small></div>
+</div>
+<p style="margin-bottom:6px"><b>Exemplo de saída</b> (vetor aleatório, 100.000 elementos, medição real do grupo). Durante a ordenação a linha do cronômetro vai sendo reescrita:</p>
+<pre>selection sort 1805.3 ms (ordenando...)   &lt;- sobe ao vivo
+selection sort 4732.083 ms
+insertion sort 3065.045 ms
+bubble sort 17943.984 ms</pre>
+<small>A linha do cronômetro ao vivo é ilustrativa; os tempos finais são os medidos pelo grupo (seção 3).</small>
+</div></section>
+
+<section id="dados"><h2>3. Resultados experimentais</h2>
+<div class="card">
+<p style="margin-top:0">Todos os valores foram medidos no programa em C (<code>gcc -O0</code>, Dev-C++, Windows) na máquina do grupo, em modo interativo, com <b>uma execução por combinação</b> de tipo e tamanho (inclusive n = 1.000.000). Os três algoritmos ordenam o mesmo vetor em cada teste. Escolha o tipo de vetor:</p>
+<div class="tabs" id="dtabs"></div>
+<canvas id="gr" height="300"></canvas>
+<div class="card" style="margin-top:14px;box-shadow:none"><div id="bars"></div></div><div class="grid" id="kpi" style="margin-top:12px"></div><div class="tbl" style="margin-top:12px"><table><thead id="dh"></thead><tbody id="db"></tbody></table></div>
+<small>Escala logarítmica nos dois eixos. Valores de 0,000 ms (tempo menor que 0,0005 ms) são desenhados no piso do gráfico. Os dados brutos em CSV acompanham o relatório.</small>
+</div></section>
+
+<section id="complex"><h2>4. Complexidade</h2>
+<div class="grid">
+<div class="card"><h3 class="s1" style="margin-top:0">Selection sort</h3><p>Sempre faz n(n−1)/2 comparações, não importa a ordem inicial. Poucas trocas (no máximo n−1).</p><span class="tag">Melhor O(n²)</span> <span class="tag">Médio O(n²)</span> <span class="tag">Pior O(n²)</span></div>
+<div class="card"><h3 class="s2" style="margin-top:0">Insertion sort</h3><p>Aproveita a ordem existente: em vetor crescente só percorre uma vez. Excelente para dados quase ordenados.</p><span class="tag">Melhor O(n)</span> <span class="tag">Médio O(n²)</span> <span class="tag">Pior O(n²)</span></div>
+<div class="card"><h3 class="s3" style="margin-top:0">Bubble sort</h3><p>Com parada antecipada, termina cedo se não houver trocas. Faz o maior número de trocas, por isso é o mais lento na prática.</p><span class="tag">Melhor O(n)</span> <span class="tag">Médio O(n²)</span> <span class="tag">Pior O(n²)</span></div>
+</div>
+<p><small>Os três ordenam no próprio vetor, usando O(1) de memória extra. Ao multiplicar n por 10, o tempo dos algoritmos quadráticos cresce cerca de 100 vezes, como visto nos testes.</small></p></section>
+
+<section id="codigo"><h2>5. Código completo em C</h2><p><small>Os dois arquivos ficam na mesma pasta. Compile com <code>gcc -O0 -o ordenacao main.c</code> e execute <code>./ordenacao</code>. Inclui a função <code>trocar()</code>, a geração dos vetores, o backup e a medição de tempo (instante inicial, instante final e diferença).</small></p>
+<div class="tabs" id="ctabs"></div><pre id="code"></pre></section>
+
+<section id="conclusao"><h2>6. Conclusão</h2>
+<div class="card"><p style="margin-top:0">Os três algoritmos têm crescimento quadrático no caso médio, mas se comportam de forma diferente conforme a ordem inicial. Pelos tempos medidos em C: em vetores <b>aleatórios</b>, o <b>insertion sort</b> foi o mais rápido e o <b>bubble sort</b> o mais lento; em vetores <b>crescentes</b>, bubble e insertion sort (ambos O(n)) ficaram praticamente empatados, com o bubble sort ligeiramente à frente (ver tabela da seção 3), enquanto o <b>selection sort</b> manteve custo quadrático; em vetores <b>decrescentes</b> (pior caso), o <b>selection sort</b> foi o mais rápido, seguido do insertion sort, e o bubble sort foi o mais lento. Com 1.000.000 de elementos no vetor aleatório, os tempos foram de cerca de 5 min (insertion), 8 min (selection) e 31 min (bubble). Para vetores grandes (100.000 elementos ou mais) são necessários algoritmos O(n log n), como merge sort e quick sort.</p>
+<p style="margin-bottom:0"><small>Integrantes: Fabricio Dansi, Lohan Quintino · Professor: Luiz Guilherme Godoy · Bibliografia: Cormen et al., <i>Algoritmos: Teoria e Prática</i>; Ziviani, <i>Projeto de Algoritmos</i>.</small></p></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const gen=(n,t)=>{const v=[];for(let i=0;i<n;i++)v.push(t==="crescente"?i+1:t==="decrescente"?n-i:1+Math.floor(Math.random()*n*3));return v};
+
+/* ---------- Visualizador: algoritmos como geradores (cada yield = 1 passo) ---------- */
+const A={
+ *selection(v,S){const n=v.length;for(let i=0;i<n-1;i++){let m=i;for(let j=i+1;j<n;j++){S.c++;yield{h:[j,m]};if(v[j]<v[m])m=j}
+  if(m!==i){[v[i],v[m]]=[v[m],v[i]];S.s++;yield{h:[i,m],w:[i,m]}}S.done=i+1}},
+ *insertion(v,S){const n=v.length;for(let i=1;i<n;i++){const k=v[i];let j=i-1;S.done=0;
+  while(j>=0){S.c++;yield{h:[j,j+1]};if(v[j]>k){v[j+1]=v[j];S.s++;yield{h:[j,j+1],w:[j+1]};j--}else break}
+  v[j+1]=k;S.s++;yield{h:[j+1],w:[j+1]}}},
+ *bubble(v,S){const n=v.length;for(let i=0;i<n-1;i++){let t=false;for(let j=0;j<n-1-i;j++){S.c++;yield{h:[j,j+1]};
+  if(v[j]>v[j+1]){[v[j],v[j+1]]=[v[j+1],v[j]];t=true;S.s++;yield{h:[j,j+1],w:[j,j+1]}}}
+  S.done=i+1;if(!t){S.fin=true;return}}}
+};
+let V,S,it,timer=null,last={};
+const cv=$("cv"),cx=cv.getContext("2d");
+function fit(c){const r=devicePixelRatio||1,w=c.clientWidth,h=+c.getAttribute("height");c.width=w*r;c.height=h*r;const x=c.getContext("2d");x.setTransform(r,0,0,r,0,0);return[x,w,h]}
+function draw(){const[x,w,h]=fit(cv);x.clearRect(0,0,w,h);const n=V.length,bw=w/n,mx=Math.max(...V);
+ const algo=$("alg").value;
+ for(let i=0;i<n;i++){let col=css("--c1");
+  if(S.fin||(algo==="selection"&&i<S.done)||(algo==="bubble"&&i>=n-S.done))col=css("--ok");
+  if(last.h&&last.h.includes(i))col=css("--hl");
+  if(last.w&&last.w.includes(i))col=css("--c3");
+  x.fillStyle=col;const bh=V[i]/mx*(h-6);x.fillRect(i*bw+.5,h-bh,Math.max(bw-1,1),bh)}}
+function reset(){stop();V=gen(+$("tam").value,$("tipo").value);S={c:0,s:0,done:0,fin:false};last={};it=A[$("alg").value](V,S);upd("pronto");draw()}
+function upd(m){$("nc").textContent=S.c;$("ns").textContent=S.s;$("msg").textContent=m}
+function step(){const r=it.next();if(r.done){last={};S.fin=true;upd("ordenado ✓");draw();stop();return false}last=r.value;upd("ordenando…");return true}
+function stop(){if(timer){clearTimeout(timer);timer=null}$("play").textContent="▶ Iniciar"}
+function loop(){const v=+$("vel").value,per=v>85?Math.round((v-85)*4)+1:1;for(let k=0;k<per;k++)if(!step())return;draw();timer=setTimeout(loop,Math.max(1,300-v*3))}
+$("play").onclick=()=>{if(timer){stop();return}if(S.fin)reset();$("play").textContent="⏸ Pausar";loop()};
+$("step").onclick=()=>{stop();if(S.fin)reset();if(step())draw()};
+["alg","tipo","tam"].forEach(i=>$(i).onchange=reset);$("reset").onclick=reset;
+
+/* ---------- Resultados medidos em C ---------- */
+const N=[100,1000,10000,100000,1000000];
+const D={aleatorio:{selection:[.009,.575,48.453,4732.083,472922.886],insertion:[.005,.380,30.615,3065.045,307293.122],bubble:[.016,1.242,108.556,17943.984,1852309.926]},
+ crescente:{selection:[.007,.591,47.756,4716.669,472822.291],insertion:[0,.002,.023,.237,2.012],bubble:[0,.002,.014,.134,1.135]},
+ decrescente:{selection:[.008,.631,52.443,5185.111,519294.002],insertion:[.009,.767,61.438,6168.094,614535.603],bubble:[.016,1.843,154.268,15464.708,1543747.252]}};
+const NM={selection:"Selection",insertion:"Insertion",bubble:"Bubble"},CL={selection:"--c1",insertion:"--c2",bubble:"--c3"};
+let cur="aleatorio";
+const f3=x=>x.toLocaleString("pt-BR",{minimumFractionDigits:3,maximumFractionDigits:3});
+const vivo=new Set();const isEst=()=>false;
+function aoVivo(t,n,a,ms){const i=N.indexOf(n);if(i<0)return;D[t][a][i]=ms;vivo.add(t+"|"+a+"|"+i);cur=t;dtabs();chart();tabela();extras()}
+function chart(){const[x,w,h]=fit($("gr"));const L=54,B=34,T=10,R=12,pw=w-L-R,ph=h-T-B;
+ const lx=n=>L+(Math.log10(n)-2)/4*pw,ly=m=>T+ph-(Math.log10(m)+3.5)/(10.5)*ph; // 1e-3.5 .. 1e5
+ x.clearRect(0,0,w,h);x.font="11px system-ui";x.fillStyle=css("--mut");x.strokeStyle=css("--line");x.lineWidth=1;
+ for(let e=-3;e<=7;e+=2){const y=ly(10**e);x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.textAlign="right";x.fillText(e>=0?10**e:"0,"+"0".repeat(-e-1)+"1",L-6,y+4)}
+ N.forEach(n=>{x.textAlign="center";x.fillText(n.toLocaleString("pt-BR"),lx(n),h-14);x.beginPath();x.moveTo(lx(n),T);x.lineTo(lx(n),T+ph);x.stroke()});
+ x.textAlign="right";x.fillText("Tempo (ms)",w-R,T+14);x.textAlign="right";x.fillText("n",w-R,h-2);
+ let lg=L+8;for(const a in D[cur]){x.strokeStyle=x.fillStyle=css(CL[a]);x.lineWidth=2.2;x.beginPath();
+  D[cur][a].forEach((m,i)=>{const px=lx(N[i]),py=ly(Math.max(m,.001));i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+  D[cur][a].forEach((m,i)=>{x.beginPath();x.arc(lx(N[i]),ly(Math.max(m,.001)),3.5,0,7);x.fill();if(isEst(cur,a,i)){x.save();x.fillStyle=css("--card");x.lineWidth=2;x.beginPath();x.arc(lx(N[i]),ly(Math.max(m,.001)),4.5,0,7);x.fill();x.stroke();x.restore()}});
+  x.textAlign="left";x.fillRect(lg,T+4,12,12);x.fillStyle=css("--fg");x.fillText(NM[a],lg+16,T+14);lg+=90}}
+function tabela(){$("dh").innerHTML="<tr><th>n</th>"+Object.keys(NM).map(a=>`<th>${NM[a]} (ms)</th>`).join("")+"</tr>";
+ $("db").innerHTML=N.map((n,i)=>`<tr><td>${n.toLocaleString("pt-BR")}</td>`+Object.keys(NM).map(a=>`<td>${f3(D[cur][a][i])}</td>`).join("")+"</tr>").join("")}
+function dtabs(){$("dtabs").innerHTML=["aleatorio","crescente","decrescente"].map(t=>`<button class="${t===cur?"on":""}" data-t="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("");
+ $("dtabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.t;dtabs();chart();tabela();extras()})}
+
+/* ---------- Código ---------- */
+const CODE={"sort.h":String.raw`/*
+ * sort.h - Biblioteca de algoritmos de ordenacao (vetores de inteiros)
+ * Disciplina: Estrutura de Dados I - Sistemas de Informacao
+ *
+ * Contem:
+ *   - selection_sort : ordenacao por selecao
+ *   - insertion_sort : ordenacao por insercao
+ *   - bubble_sort    : ordenacao por bolha (com parada antecipada)
+ *
+ * Todas as funcoes ordenam o vetor "v" de tamanho "n" em ordem CRESCENTE,
+ * modificando o proprio vetor (ordenacao in-place).
+ */
+
+#ifndef SORT_H
+#define SORT_H
+
+/* Troca o conteudo de duas posicoes de memoria */
+static void trocar(int *a, int *b) {
+    int tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+
+/*
+ * SELECTION SORT
+ * Ideia: a cada passo i, procura o menor elemento do trecho nao ordenado
+ * [i..n-1] e o coloca na posicao i.
+ * Complexidade: O(n^2) em TODOS os casos (sempre faz n(n-1)/2 comparacoes).
+ * Numero de trocas: no maximo n-1.
+ */
+static void selection_sort(int v[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int menor = i;                       /* indice do menor valor encontrado */
+        for (int j = i + 1; j < n; j++) {
+            if (v[j] < v[menor])
+                menor = j;
+        }
+        if (menor != i)
+            trocar(&v[i], &v[menor]);
+    }
+}
+
+/*
+ * INSERTION SORT
+ * Ideia: mantem o prefixo [0..i-1] ordenado e insere v[i] na posicao
+ * correta, deslocando para a direita os elementos maiores que ele.
+ * Complexidade: melhor caso O(n) (vetor ja crescente);
+ *               pior caso e caso medio O(n^2) (vetor decrescente / aleatorio).
+ */
+static void insertion_sort(int v[], int n) {
+    for (int i = 1; i < n; i++) {
+        int chave = v[i];                    /* elemento a ser inserido */
+        int j = i - 1;
+        while (j >= 0 && v[j] > chave) {     /* desloca os maiores uma casa */
+            v[j + 1] = v[j];
+            j--;
+        }
+        v[j + 1] = chave;
+    }
+}
+
+/*
+ * BUBBLE SORT
+ * Ideia: percorre o vetor comparando pares adjacentes e trocando os que
+ * estao fora de ordem; a cada passada o maior elemento "borbulha" ate o
+ * final do trecho nao ordenado.
+ * Otimizacao: se uma passada completa nao realizar nenhuma troca, o vetor
+ * ja esta ordenado e o algoritmo termina.
+ * Complexidade: melhor caso O(n) (vetor ja crescente);
+ *               pior caso e caso medio O(n^2).
+ */
+static void bubble_sort(int v[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int trocou = 0;
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (v[j] > v[j + 1]) {
+                trocar(&v[j], &v[j + 1]);
+                trocou = 1;
+            }
+        }
+        if (!trocou)                         /* nenhuma troca: ja ordenado */
+            break;
+    }
+}
+
+#endif /* SORT_H */
+`,"main.c":String.raw`/*
+ * main.c - Avaliacao empirica de algoritmos de ordenacao
+ *
+ * Modos de uso:
+ *   ./ordenacao            -> modo interativo (usuario escolhe tipo e tamanho)
+ *   ./ordenacao --bench [n_max] [repeticoes] [tipo] [n_min]
+ *                          -> modo benchmark: roda os tipos e tamanhos e imprime
+ *                             uma tabela CSV (tipo,n,algoritmo,ms).
+ *                             tipo: 0=todos (padrao), 1=aleatorio, 2=crescente, 3=decrescente
+ *                             Ex.: ./ordenacao --bench 1000000 1 1 1000000
+ *                                  roda so o vetor aleatorio de 1.000.000
+ *
+ * Compilar:  gcc -O0 -o ordenacao main.c -pthread
+ *   (Windows/Dev-C++: o -pthread nao e necessario)
+ * (usa -O0 para evitar que o compilador otimize/elimine os lacos medidos)
+ *
+ * No modo interativo o programa mostra um CRONOMETRO EM TEMPO REAL: uma
+ * segunda thread imprime o tempo decorrido enquanto o algoritmo ordena.
+ * O tempo oficial continua sendo medido so na thread principal, da chamada
+ * da funcao de ordenacao ate o seu termino.
+ */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include "sort.h"
+
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <pthread.h>
+#include <unistd.h>
+#endif
+
+/* ---------- Medicao de tempo em milissegundos ---------- */
+#ifdef _WIN32
+static double agora_ms(void) {               /* Windows: contador de alta resolucao */
+    LARGE_INTEGER freq, cont;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&cont);
+    return (double)cont.QuadPart * 1000.0 / (double)freq.QuadPart;
+}
+#else
+static double agora_ms(void) {               /* Linux/macOS: relogio monotonico */
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6;
+}
+#endif
+
+/* Tipos de vetor */
+enum { ALEATORIO = 1, CRESCENTE = 2, DECRESCENTE = 3 };
+
+static const char *nome_tipo(int t) {
+    return t == ALEATORIO ? "aleatorio" : t == CRESCENTE ? "crescente" : "decrescente";
+}
+
+/* Preenche o vetor conforme o tipo escolhido */
+static void gerar_vetor(int v[], int n, int tipo) {
+    for (int i = 0; i < n; i++) {
+        if (tipo == ALEATORIO)
+            /* rand() pode ter RAND_MAX pequeno (32767 no Windows) ou grande
+               (2147483647 no Linux). Combinamos duas chamadas usando long long
+               (64 bits), o que evita overflow de inteiro com sinal, e limitamos
+               o resultado ao intervalo 0..999999. */
+            v[i] = (int)(((long long)rand() * 32768LL + rand()) % 1000000);
+        else if (tipo == CRESCENTE)
+            v[i] = i;
+        else
+            v[i] = n - i;
+    }
+}
+
+/* Verifica se o vetor esta em ordem crescente (validacao do resultado) */
+static int esta_ordenado(const int v[], int n) {
+    for (int i = 1; i < n; i++)
+        if (v[i - 1] > v[i]) return 0;
+    return 1;
+}
+
+/* Tipo "ponteiro para funcao de ordenacao" */
+typedef void (*FuncOrd)(int[], int);
+
+/*
+ * Ordena uma COPIA do vetor original com a funcao dada e devolve o tempo
+ * gasto (ms), medido da chamada a funcao ate o seu termino.
+ * A copia (backup restaurado) garante as mesmas condicoes para os 3 algoritmos.
+ */
+static double medir(FuncOrd f, const int original[], int trabalho[], int n) {
+    memcpy(trabalho, original, (size_t)n * sizeof(int));   /* restaura o vetor */
+    double ini = agora_ms();
+    f(trabalho, n);
+    double fim = agora_ms();
+    if (!esta_ordenado(trabalho, n))
+        fprintf(stderr, "ERRO: vetor nao ficou ordenado!\n");
+    return fim - ini;
+}
+
+
+/* ---------- Cronometro em tempo real (modo interativo) ----------
+ * Uma thread auxiliar imprime o tempo decorrido a cada 100 ms, na mesma
+ * linha (\r), enquanto a thread principal executa a ordenacao. */
+static volatile int rodando = 0;        /* 1 enquanto a ordenacao esta em execucao */
+static double t_inicio = 0;             /* instante em que o cronometro comecou   */
+static const char *nome_alg = "";       /* nome do algoritmo em execucao          */
+
+static void mostrar_tempo(void) {
+    printf("\r%s %.1f ms (ordenando...)   ", nome_alg, agora_ms() - t_inicio);
+    fflush(stdout);
+}
+
+#ifdef _WIN32
+static DWORD WINAPI cronometro(LPVOID arg) {
+    (void)arg;
+    while (rodando) { mostrar_tempo(); Sleep(100); }
+    return 0;
+}
+#else
+static void *cronometro(void *arg) {
+    (void)arg;
+    while (rodando) { mostrar_tempo(); usleep(100000); }
+    return NULL;
+}
+#endif
+
+/* Igual a medir(), mas exibindo o cronometro ao vivo. Imprime o resultado final. */
+static double medir_ao_vivo(const char *nome, FuncOrd f, const int original[], int trabalho[], int n) {
+    memcpy(trabalho, original, (size_t)n * sizeof(int));   /* restaura o vetor */
+    nome_alg = nome;
+    t_inicio = agora_ms();
+    rodando = 1;
+#ifdef _WIN32
+    HANDLE th = CreateThread(NULL, 0, cronometro, NULL, 0, NULL);
+#else
+    pthread_t th;
+    pthread_create(&th, NULL, cronometro, NULL);
+#endif
+    double ini = agora_ms();              /* tempo oficial: so a chamada da funcao */
+    f(trabalho, n);
+    double fim = agora_ms();
+    rodando = 0;                          /* avisa a thread do cronometro para parar */
+#ifdef _WIN32
+    WaitForSingleObject(th, INFINITE);
+    CloseHandle(th);
+#else
+    pthread_join(th, NULL);
+#endif
+    if (!esta_ordenado(trabalho, n))
+        fprintf(stderr, "ERRO: vetor nao ficou ordenado!\n");
+    printf("\r%s %.3f ms                    \n", nome, fim - ini);
+    return fim - ini;
+}
+
+/* ---------- Modo interativo ---------- */
+static void modo_interativo(void) {
+    int tipo, n;
+    printf("=== Avaliacao de algoritmos de ordenacao ===\n");
+    printf("Tipo do vetor:\n 1 - Aleatorio\n 2 - Crescente\n 3 - Decrescente\nEscolha: ");
+    if (scanf("%d", &tipo) != 1 || tipo < 1 || tipo > 3) {
+        printf("Opcao invalida.\n");
+        return;
+    }
+    printf("Tamanho do vetor (ex.: 100, 1000, 10000, 100000, 1000000): ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Tamanho invalido.\n");
+        return;
+    }
+
+    int *original = malloc((size_t)n * sizeof(int));   /* vetor gerado (backup) */
+    int *trabalho = malloc((size_t)n * sizeof(int));   /* vetor que sera ordenado */
+    if (!original || !trabalho) {
+        printf("Memoria insuficiente.\n");
+        free(original); free(trabalho);
+        return;
+    }
+
+    srand((unsigned)time(NULL));          /* novo vetor aleatorio a cada execucao */
+    gerar_vetor(original, n, tipo);
+
+    printf("\nVetor %s com %d elementos. Ordenando...\n\n", nome_tipo(tipo), n);
+    medir_ao_vivo("selection sort", selection_sort, original, trabalho, n);
+    medir_ao_vivo("insertion sort", insertion_sort, original, trabalho, n);
+    medir_ao_vivo("bubble sort",    bubble_sort,    original, trabalho, n);
+
+    free(original);
+    free(trabalho);
+}
+
+/* ---------- Modo benchmark (gera dados para tabelas/graficos) ---------- */
+static void modo_benchmark(int n_max, int reps, int so_tipo, int n_min) {
+    int tamanhos[] = {100, 1000, 10000, 100000, 1000000};
+    const char *nomes[] = {"selection", "insertion", "bubble"};
+    FuncOrd funcs[] = {selection_sort, insertion_sort, bubble_sort};
+
+    srand(12345);                          /* semente fixa: resultados reproduziveis */
+    printf("tipo,n,algoritmo,ms\n");
+    for (int tipo = ALEATORIO; tipo <= DECRESCENTE; tipo++) {
+        if (so_tipo && tipo != so_tipo) continue;
+        for (int k = 0; k < 5; k++) {
+            int n = tamanhos[k];
+            if (n > n_max || n < n_min) continue;
+            int *orig = malloc((size_t)n * sizeof(int));
+            int *work = malloc((size_t)n * sizeof(int));
+            if (orig == NULL || work == NULL) {
+                fprintf(stderr, "Erro: memoria insuficiente.\n");
+                free(orig);
+                free(work);
+                return;
+            }
+            double soma[3] = {0, 0, 0};
+            /* para tamanhos grandes uma unica repeticao e suficiente */
+            int r_eff = (n >= 100000) ? 1 : reps;
+            for (int r = 0; r < r_eff; r++) {
+                gerar_vetor(orig, n, tipo);          /* novo vetor a cada repeticao */
+                for (int a = 0; a < 3; a++) {
+                    /* aviso de progresso (stderr) para execucoes longas */
+                    fprintf(stderr, "[%s n=%d] rodando %s sort...\n", nome_tipo(tipo), n, nomes[a]);
+                    soma[a] += medir(funcs[a], orig, work, n);
+                }
+            }
+            for (int a = 0; a < 3; a++)
+                printf("%s,%d,%s,%.3f\n", nome_tipo(tipo), n, nomes[a], soma[a] / r_eff);
+            fflush(stdout);
+            free(orig);
+            free(work);
+        }
+    }
+}
+
+int main(int argc, char *argv[]) {
+    if (argc > 1 && strcmp(argv[1], "--bench") == 0) {
+        int n_max = (argc > 2) ? atoi(argv[2]) : 100000;
+        int reps  = (argc > 3) ? atoi(argv[3]) : 5;
+        int tipo  = (argc > 4) ? atoi(argv[4]) : 0;
+        int n_min = (argc > 5) ? atoi(argv[5]) : 0;
+        modo_benchmark(n_max, reps, tipo, n_min);
+    } else {
+        modo_interativo();
+    }
+    return 0;
+}
+`};
+function ctabs(sel){$("ctabs").innerHTML=Object.keys(CODE).map(k=>`<button class="${k===sel?"on":""}" data-k="${k}">${k}</button>`).join("");
+ $("code").textContent=CODE[sel];$("ctabs").querySelectorAll("button").forEach(b=>b.onclick=()=>ctabs(b.dataset.k))}
+
+/* ---------- Corrida: 3 algoritmos, mesmo vetor, ao mesmo tempo ---------- */
+const rc=["selection","insertion","bubble"];let rs=[],rt=null,place=0;
+function rdraw(r){const[x,w,h]=fit($("rc-"+r.a));x.clearRect(0,0,w,h);const n=r.v.length,bw=w/n,mx=Math.max(...r.v);
+ for(let i=0;i<n;i++){x.fillStyle=r.fin?css("--ok"):r.last&&r.last.h&&r.last.h.includes(i)?css("--hl"):css(CL[r.a]);const bh=r.v[i]/mx*(h-4);x.fillRect(i*bw+.3,h-bh,Math.max(bw-.6,.8),bh)}
+ $("rn-"+r.a).textContent=r.S.c.toLocaleString("pt-BR")+" comparações"+(r.pos?" · 🏆 "+r.pos+"º lugar":"")}
+function rreset(){clearInterval(rt);rt=null;place=0;$("rgo").textContent="▶ Largar";const v=gen(+$("rtam").value,$("rtipo").value);
+ rs=rc.map(a=>{const w=v.slice(),S={c:0,s:0,done:0,fin:false};return{a,v:w,S,it:A[a](w,S),fin:false,last:null,pos:0}});rs.forEach(rdraw)}
+function rtick(){let vivo=0;for(const r of rs){if(r.fin)continue;for(let k=0;k<6;k++){const q=r.it.next();if(q.done){r.fin=true;r.last=null;r.pos=++place;break}r.last=q.value}if(!r.fin)vivo++;rdraw(r)}
+ if(!vivo){clearInterval(rt);rt=null;$("rgo").textContent="↻ Repetir"}}
+$("rgo").onclick=()=>{if(rt){clearInterval(rt);rt=null;$("rgo").textContent="▶ Continuar";return}if(rs.every(r=>r.fin))rreset();$("rgo").textContent="⏸ Pausar";rt=setInterval(rtick,30)};
+$("rtipo").onchange=$("rtam").onchange=rreset;
+/* ---------- Barras comparativas e destaques (n = 1.000.000) ---------- */
+function fmtT(v){return v>=60000?(v/60000).toFixed(1).replace(".",",")+" min":v>=1000?(v/1000).toFixed(1).replace(".",",")+" s":v.toFixed(1).replace(".",",")+" ms"}
+function extras(){const d=D[cur],ks=Object.keys(NM),mx=Math.max(...ks.map(a=>d[a][4]));
+ $("bars").innerHTML="<b>Tempo com n = 1.000.000 — vetor "+cur+"</b>"+ks.map(a=>`<div class="br"><span>${NM[a]}</span><div class="bt"><i style="width:${Math.max(d[a][4]/mx*100,.8)}%;background:var(${CL[a]})"></i></div><em>${fmtT(d[a][4])}</em></div>`).join("");
+ const o=ks.slice().sort((a,b)=>d[a][4]-d[b][4]),f=o[0],l=o[2],r=d[l][4]/d[f][4],cl=a=>"s"+(ks.indexOf(a)+1);
+ $("kpi").innerHTML=`<div class="card kp"><small>Mais rápido</small><b class="${cl(f)}">${NM[f]} sort</b></div><div class="card kp"><small>Mais lento</small><b class="${cl(l)}">${NM[l]} sort</b></div><div class="card kp"><small>O mais lento leva</small><b>${r>=10?Math.round(r).toLocaleString("pt-BR"):r.toFixed(1).replace(".",",")}× mais tempo</b></div>`}
+function hero(){$("hb").innerHTML=Array.from({length:30},(_,i)=>`<i style="height:${25+Math.abs(Math.sin(i*1.9))*70}%;animation-delay:${(i%10)*.2}s"></i>`).join("")}
+addEventListener("resize",()=>{draw();chart();rs.forEach(rdraw)});
+reset();dtabs();tabela();chart();ctabs("sort.h");extras();hero();rreset();
+</script>
+
+</body></html>
